@@ -1,0 +1,39 @@
+<script>
+(function() {
+  var app = document.getElementById('app');
+  var loadingEl = document.getElementById('loading');
+  var errorEl = document.getElementById('error');
+  var contentEl = document.getElementById('content');
+  var userInfoEl = document.getElementById('userInfo');
+  var envDisplay = document.getElementById('envDisplay');
+  var versionDisplay = document.getElementById('versionDisplay');
+
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+    loadingEl.classList.add('hidden');
+  }
+
+  function showContent(data) {
+    userInfoEl.textContent = data.user.email + (data.user.isPlatformOwner ? ' (Owner)' : '');
+    envDisplay.textContent = data.config.environment;
+    versionDisplay.textContent = data.config.version;
+    loadingEl.classList.add('hidden');
+    contentEl.classList.remove('hidden');
+  }
+
+  // Initialize
+  google.script.run
+    .withSuccessHandler(function(response) {
+      if (response.success) {
+        showContent(response.data);
+      } else {
+        showError(response.error.userMessage || 'Failed to load data.');
+      }
+    })
+    .withFailureHandler(function(err) {
+      showError('Network or server error: ' + err.message);
+    })
+    .getBootstrapData();
+})();
+</script>

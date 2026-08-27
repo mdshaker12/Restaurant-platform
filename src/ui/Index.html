@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <?!= include('Styles'); ?>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Restaurant Platform</h1>
+      <span id="userInfo">Loading...</span>
+    </header>
+    <main>
+      <div id="loading" class="loading">Starting up...</div>
+      <div id="error" class="error hidden"></div>
+      <div id="content" class="hidden">
+        <p>Welcome! Platform is operational.</p>
+        <p>Environment: <span id="envDisplay"></span></p>
+        <p>Version: <span id="versionDisplay"></span></p>
+      </div>
+    </main>
+  </div>
+  <?!= include('ClientApp'); ?>
+</body>
+</html>

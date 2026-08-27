@@ -1,0 +1,45 @@
+/**
+ * Standardized application error.
+ */
+var AppError = function(errorCode, userMessage, internalMessage, httpStatus, category, retryable) {
+  this.errorCode = errorCode;
+  this.userMessage = userMessage;
+  this.internalMessage = internalMessage || userMessage;
+  this.httpStatus = httpStatus || 500;
+  this.category = category || 'INTERNAL';
+  this.retryable = retryable === true;
+  this.timestamp = new Date().toISOString();
+};
+
+AppError.prototype.toSafeObject = function() {
+  return {
+    errorCode: this.errorCode,
+    userMessage: this.userMessage,
+    category: this.category,
+    retryable: this.retryable
+  };
+};
+
+/**
+ * Common error factory.
+ */
+var ErrorFactory = {
+  validation: function(msg, internal) {
+    return new AppError('VALIDATION_ERROR', msg, internal, 400, 'VALIDATION', false);
+  },
+  authorization: function(msg, internal) {
+    return new AppError('AUTHORIZATION_ERROR', msg, internal, 403, 'AUTHORIZATION', false);
+  },
+  notFound: function(msg) {
+    return new AppError('NOT_FOUND', msg, msg, 404, 'NOT_FOUND', false);
+  },
+  conflict: function(msg) {
+    return new AppError('CONFLICT', msg, msg, 409, 'CONFLICT', false);
+  },
+  internal: function(msg, internal) {
+    return new AppError('INTERNAL_ERROR', 'An internal error occurred. Please try again.', internal || msg, 500, 'INTERNAL', true);
+  },
+  provider: function(msg, internal) {
+    return new AppError('PROVIDER_ERROR', msg, internal, 502, 'PROVIDER', false);
+  }
+};
